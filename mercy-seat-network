@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mercy Seat Network – Prayer & The Word</title>
+<link rel="icon" type="image/x-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #33336b;
+    --navy-mid:    #3b3b80;
+    --sky:         #4da6ff;
+    --sky-light:   #a6c7df;
+    --bg-main:     linear-gradient(105deg, #D0E8FF 0%, #D0E8FF 50%, #D0E8FF 100%);
+    --bg-section:  linear-gradient(105deg, #D0E8FF 0%, #9ec5e1 50%, #D0E8FF 100%);
+    --bg-alt:      linear-gradient(105deg, #D0E8FF 0%, #b1c8de 50%, #D0E8FF 100%);
+    --card-bg:     #ffffff;
+    --card-border: rgba(77,166,255,0.25);
+    --text-main:   #333333;
+    --text-mid:    #555577;
+    --text-muted:  #7a7a99;
+    --gold:        #33336b;
+    --gold-accent: #4da6ff;
+    --gold-light:  #a6c7df;
+    --white:       #ffffff;
+    --transition:  all 0.4s ease;
+    --header-bg:   linear-gradient(105deg, #d3e7f9 0%, #a6c7df 50%, #d5e7f8 100%);
+  }
+
+  body.dark-mode {
+    --bg-main:     linear-gradient(105deg, #1f2d53 0%, #242f56 50%, #253763 100%);
+    --bg-section:  linear-gradient(105deg, #141e38 0%, #1a2240 50%, #1d2a4c 100%);
+    --bg-alt:      linear-gradient(105deg, #222840 0%, #1a2240 50%, #2b3759 100%);
+    --card-bg:     #3d4975;
+    --card-border: rgba(77,166,255,0.2);
+    --text-main:   #eeeeee;
+    --text-mid:    #ccccdd;
+    --text-muted:  #9999bb;
+    --gold:        #4da6ff;
+    --gold-accent: #4da6ff;
+    --gold-light:  #a6c7df;
+    --header-bg:   linear-gradient(105deg, #222840 0%, #1a2240 50%, #2b3759 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #D0E8FF;
+    color: var(--text-main);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+  .logo {
+    width: 2%;
+    border: 1px solid blue;
+    border-radius: 50%;
+    background: white;
+  }
+  body.dark-mode { background: #1f2d53; }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: var(--header-bg);
+    border-bottom: 1px solid rgba(77,166,255,0.2);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  nav.scrolled {
+    box-shadow: 0 2px 20px rgba(51,51,107,0.12);
+    border-bottom: 1px solid rgba(77,166,255,0.4);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem; letter-spacing: 0.15em;
+    color: var(--navy); text-decoration: none;
+    text-transform: uppercase; font-weight: 700; transition: color 0.3s;
+  }
+  body.dark-mode .nav-logo { color: #4da6ff; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Jost', sans-serif; font-size: 0.82rem;
+    letter-spacing: 0.1em; color: var(--navy);
+    text-decoration: none; text-transform: uppercase;
+    opacity: 0.8; transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--sky); }
+  body.dark-mode .nav-links a { color: #ccc; }
+  body.dark-mode .nav-links a:hover { color: #4da6ff; }
+
+  .nav-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: 5px; padding: 5px;
+  }
+  .nav-toggle span {
+    display: block; width: 25px; height: 3px;
+    background: var(--navy); border-radius: 3px; transition: var(--transition);
+  }
+  body.dark-mode .nav-toggle span { background: white; }
+
+  .mode-toggle {
+    background: none; border: 1.5px solid rgba(51,51,107,0.35);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: var(--transition);
+  }
+  .mode-toggle:hover { border-color: var(--sky); background: rgba(77,166,255,0.1); }
+  .mode-toggle svg { width: 18px; height: 18px; transition: var(--transition); }
+  .mode-toggle .icon-sun { display: none; fill: white; }
+  .mode-toggle .icon-moon { display: block; fill: var(--navy); stroke: none; }
+  body.dark-mode .mode-toggle .icon-moon { display: none; }
+  body.dark-mode .mode-toggle .icon-sun  { display: block; }
+  body.dark-mode .mode-toggle { border-color: rgba(77,166,255,0.4); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    text-align: center; padding: 6rem 2rem 4rem;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 20%, rgba(255,255,255,0.55) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 80%, rgba(77,166,255,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 60% at 70% 90%, rgba(51,51,107,0.12) 0%, transparent 65%),
+      linear-gradient(175deg, #c2dff5 0%, #d8ecff 30%, #b8d4ee 55%, #a3c0de 80%, #c8dff2 100%);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(175deg, transparent 0px, transparent 38px, rgba(255,255,255,0.07) 38px, rgba(255,255,255,0.07) 42px, transparent 42px, transparent 95px, rgba(255,255,255,0.04) 95px, rgba(255,255,255,0.04) 97px);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 10%, black 30%, transparent 100%);
+  }
+  body.dark-mode .hero {
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 20%, rgba(77,166,255,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 80%, rgba(51,51,107,0.4) 0%, transparent 65%),
+      linear-gradient(175deg, #1a2a4a 0%, #1f2d53 35%, #242f56 65%, #1a2240 100%);
+  }
+
+  .hero-particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .particle {
+    position: absolute; width: 3px; height: 3px;
+    background: var(--navy); border-radius: 50%; opacity: 0;
+    animation: float-up linear infinite;
+    box-shadow: 0 0 4px 1px rgba(51,51,107,0.4);
+  }
+  body.dark-mode .particle { background: #4da6ff; }
+  @keyframes float-up {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.65; }
+    90%  { opacity: 0.25; }
+    100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
+  }
+
+  .cross-symbol {
+    position: absolute; z-index: 2; top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    width: 1.5px; height: 260px;
+    background: linear-gradient(to bottom, transparent, rgba(51,51,107,0.35), transparent);
+  }
+  .cross-symbol::after {
+    content: ''; position: absolute; top: 38%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px; height: 1.5px;
+    background: linear-gradient(to right, transparent, rgba(51,51,107,0.45), transparent);
+  }
+  body.dark-mode .cross-symbol { background: linear-gradient(to bottom, transparent, rgba(77,166,255,0.45), transparent); }
+  body.dark-mode .cross-symbol::after { background: linear-gradient(to right, transparent, rgba(77,166,255,0.45), transparent); }
+
+  .hero-content { position: relative; z-index: 5; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif; font-size: 0.52rem; letter-spacing: 0.35em;
+    color: var(--sky); text-transform: uppercase; margin-bottom: 2rem;
+    opacity: 0; animation: fade-up 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 600; line-height: 1.05; letter-spacing: 0.04em;
+    color: var(--navy); margin-bottom: 0.5rem;
+    opacity: 0; animation: fade-up 1s ease 0.6s forwards;
+    text-shadow: 0 2px 4px rgba(51,51,107,0.15), 0 4px 16px rgba(51,51,107,0.12), 0 8px 32px rgba(51,51,107,0.08);
+  }
+  .hero-title span {
+    color: var(--sky);
+    text-shadow: 0 2px 8px rgba(77,166,255,0.4), 0 4px 20px rgba(77,166,255,0.25), 0 0 40px rgba(77,166,255,0.15);
+  }
+  body.dark-mode .hero-title { color: #eee; }
+  body.dark-mode .hero-title span { color: #4da6ff; }
+
+  .hero-subtitle-script {
+    font-size: clamp(1.2rem, 2.5vw, 2rem); color: var(--navy); font-weight: 400;
+    margin-bottom: 1.8rem; opacity: 0; animation: fade-up 1s ease 0.8s forwards;
+  }
+  body.dark-mode .hero-subtitle-script { color: #a6c7df; }
+
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem;
+    color: var(--text-mid); margin-bottom: 3rem;
+    max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.8;
+    opacity: 0; animation: fade-up 1s ease 1s forwards;
+    border-left: 3px solid var(--sky); padding-left: 1.2rem; text-align: left;
+  }
+  .hero-verse cite {
+    font-size: 0.82rem; letter-spacing: 0.1em; color: var(--navy);
+    font-style: normal; display: block; margin-top: 0.5rem; font-weight: 600; opacity: 0.75;
+  }
+  body.dark-mode .hero-verse { color: #ccc; border-left-color: #4da6ff; }
+  body.dark-mode .hero-verse cite { color: #4da6ff; }
+
+  .hero-btns {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fade-up 1s ease 1.2s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.9rem 2rem;
+    background: var(--navy); color: white; border: none; cursor: pointer;
+    text-decoration: none; border-radius: 10px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: #4a4a99; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(51,51,107,0.3); }
+  body.dark-mode .btn-primary { background: #4da6ff; color: #1a2240; }
+  body.dark-mode .btn-primary:hover { background: #6db8ff; }
+
+  .btn-outline {
+    font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.9rem 2rem;
+    background: rgba(255,255,255,0.45); color: var(--navy); border: 1.5px solid var(--navy);
+    cursor: pointer; text-decoration: none; border-radius: 7px;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.7); box-shadow: 0 0 5px 1px rgba(51,51,107,0.25); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 5; text-align: center; opacity: 0; animation: fade-up 1s ease 1.8s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--sky), transparent);
+    margin: 0 auto 0.5rem; animation: pulse-line 2s ease-in-out infinite;
+  }
+  @keyframes pulse-line { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  .scroll-hint span { font-size: 0.65rem; letter-spacing: 0.25em; color: var(--sky); text-transform: uppercase; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-line {
+    width: 100%; max-width: 200px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--sky), transparent);
+    margin: 0 auto 3rem;
+  }
+
+  section, .section-inner { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-full { max-width: 100%; padding: 6rem 0; }
+
+  .section-label {
+    font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.4em;
+    color: var(--navy); text-transform: uppercase; text-align: center;
+    margin-bottom: 0.8rem; font-weight: 600; opacity: 0.75;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; text-align: center; color: var(--navy); margin-bottom: 1rem;
+  }
+  body.dark-mode .section-title { color: #eee; }
+
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
+    color: var(--text-mid); text-align: center; max-width: 600px;
+    margin: 0 auto 4rem; line-height: 1.8;
+  }
+  body.dark-mode .section-intro { color: #aaa; }
+
+  /* QUOTE BAND */
+  .quote-band {
+    background: var(--navy); padding: 6rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  body.dark-mode .quote-band { background: #1a2240; }
+  .quote-band::before {
+    content: '\201C'; font-family: 'Cormorant Garamond', serif; font-size: 20rem;
+    color: rgba(255,255,255,0.5); position: absolute; top: -5rem; left: 1rem;
+    line-height: 1; pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 2.1rem); font-style: italic; font-weight: 300;
+    color: #ffffff; max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.7;
+    position: relative; z-index: 2;
+  }
+  .quote-ref { font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.25em; color: var(--sky); text-transform: uppercase; }
+
+  /* ABOUT */
+  #about { background: var(--bg-section); padding: 6rem 2rem; max-width: 100%; }
+  .about-inner { max-width: 1100px; margin: 0 auto; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 4rem; }
+  .about-text-block p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.9; color: var(--text-main); margin-bottom: 1.5rem; }
+  body.dark-mode .about-text-block p { color: #ccc; }
+  .about-text-block p:first-child::first-letter { font-family: 'Cinzel', serif; font-size: 3rem; float: left; line-height: 0.8; margin-right: 0.1em; color: var(--navy); }
+  body.dark-mode .about-text-block p:first-child::first-letter { color: #4da6ff; }
+
+  .about-card {
+    background: rgba(255,255,255,0.15); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
+    box-shadow: 0 0 5px 2px rgba(77,166,255,0.15); transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .about-card:hover { box-shadow: 0 0 12px 4px rgba(77,166,255,0.3); transform: scale(1.02); }
+  .about-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--sky), var(--navy)); }
+  body.dark-mode .about-card { background: rgba(77,166,255,0.2); border-color: rgba(77,166,255,0.2); }
+  .about-card-title { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--navy); letter-spacing: 0.12em; margin-bottom: 1.2rem; text-transform: uppercase; }
+  body.dark-mode .about-card-title { color: #4da6ff; }
+  .about-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.8; font-style: italic; color: var(--text-mid); }
+  body.dark-mode .about-card p { color: #ccc; }
+
+  /* PILLARS */
+  .pillars { background: var(--bg-alt); padding: 6rem 2rem; }
+  .pillars-inner { max-width: 1200px; margin: 0 auto; }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .pillar {
+    background: rgba(255,255,255,0.15); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2.5rem 2rem; position: relative; overflow: hidden;
+    box-shadow: 0 0 2px 1px rgba(77,166,255,0.1); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pillar:hover { transform: translateY(-5px); box-shadow: 0 0 10px 3px rgba(77,166,255,0.3); cursor: default; }
+  .pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--navy), var(--sky), var(--navy)); }
+  body.dark-mode .pillar { background: rgba(77,166,255,0.2); border-color: rgba(77,166,255,0.2); }
+  .pillar-number { font-family: 'Cinzel', serif; font-size: 3.5rem; color: rgba(51,51,107,0.06); position: absolute; top: 1rem; right: 1.5rem; line-height: 1; font-weight: 700; }
+  body.dark-mode .pillar-number { color: rgba(77,166,255,0.08); }
+  .pillar-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .pillar h3 { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--navy); letter-spacing: 0.1em; margin-bottom: 0.8rem; text-transform: uppercase; }
+  body.dark-mode .pillar h3 { color: #eee; }
+  .pillar p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text-mid); line-height: 1.8; }
+  body.dark-mode .pillar p { color: #ccc; }
+
+  /* RAMA */
+  .rama { background: var(--bg-section); padding: 8rem 2rem; position: relative; overflow: hidden; }
+  .rama-bg-text {
+    position: absolute; font-family: 'Cinzel', serif; font-size: 18vw; font-weight: 700;
+    color: rgba(51,51,107,0.12); top: 50%; left: 50%; transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  body.dark-mode .rama-bg-text { color: rgba(77,166,255,0.12); }
+  .rama-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; }
+  .rama-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; margin-top: 4rem; }
+
+  .rama-badge {
+    aspect-ratio: 1; border: 1px solid rgba(51,51,107,0.25); border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2rem; text-align: center; background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 5px 2px rgba(77,166,255,0.12); position: relative;
+  }
+  .rama-badge::before, .rama-badge::after { content: ''; position: absolute; width: 18px; height: 18px; border-color: var(--sky); border-style: solid; opacity: 0.5; }
+  .rama-badge::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+  .rama-badge::after  { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+  body.dark-mode .rama-badge { background: rgba(77,166,255,0.2); border-color: rgba(77,166,255,0.25); }
+  .rama-badge-title { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--sky); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .rama-badge-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; color: var(--navy); line-height: 1.3; margin-bottom: 0.6rem; }
+  body.dark-mode .rama-badge-name { color: #eee; }
+  .rama-badge-sub { font-size: 0.68rem; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; }
+  .rama-content h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 1.2rem; }
+  body.dark-mode .rama-content h3 { color: #4da6ff; }
+  .rama-content p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.9; color: var(--text-main); margin-bottom: 1.1rem; }
+  body.dark-mode .rama-content p { color: #ccc; }
+  .rama-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .rama-tag { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); border: 1px solid rgba(51,51,107,0.3); padding: 0.3rem 0.8rem; border-radius: 999px; font-weight: 500; transition: all 0.2s; }
+  .rama-tag:hover { background: rgba(51,51,107,0.08); border-color: var(--navy); }
+  body.dark-mode .rama-tag { color: #4da6ff; border-color: rgba(77,166,255,0.3); }
+  body.dark-mode .rama-tag:hover { background: rgba(77,166,255,0.1); }
+
+  /* FOUNDER */
+  .founder { background: var(--bg-main); padding: 8rem 2rem; }
+  .founder-inner { max-width: 1100px; margin: 0 auto; }
+  .founder-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; margin-top: 4rem; }
+  .founder-text h3 { font-family: 'Cinzel', serif; font-size: 1.7rem; color: var(--navy); margin-bottom: 0.3rem; }
+  body.dark-mode .founder-text h3 { color: #eee; }
+  .founder-role { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: var(--sky); margin-bottom: 1.8rem; letter-spacing: 0.06em; }
+  .founder-text p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.9; color: var(--text-main); margin-bottom: 1.1rem; }
+  body.dark-mode .founder-text p { color: #ccc; }
+  .founder-photo-frame { position: relative; padding: 1.5rem; }
+  .founder-photo-frame::before { content: ''; position: absolute; top: 0; right: 0; width: calc(100% - 1.5rem); height: calc(100% - 1.5rem); border: 1.5px solid rgba(77,166,255,0.3); border-radius: 20px; }
+  .founder-photo-placeholder {
+    background: var(--card-bg); width: 100%; aspect-ratio: 3/4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+    border: 1px dashed rgba(77,166,255,0.25); border-radius: 12px; box-shadow: 0 0 3px 1px rgba(77,166,255,0.1);
+  }
+  body.dark-mode .founder-photo-placeholder { background: #3d4975; }
+  .founder-photo-placeholder .placeholder-icon { font-size: 3rem; opacity: 0.3; }
+  .founder-photo-placeholder p { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); font-family: 'Jost', sans-serif; opacity: 0.6; }
+
+  /* FAMILY */
+  .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+  .family-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; text-align: center;
+    box-shadow: 0 0 2px 1px rgba(77,166,255,0.1); transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .family-card:hover { border-color: var(--sky); box-shadow: 0 0 8px 3px rgba(77,166,255,0.25); transform: scale(1.02); }
+  body.dark-mode .family-card { background: #3d4975; border-color: rgba(77,166,255,0.2); }
+  .family-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, #D0E8FF, #a6c7df);
+    border: 2px solid rgba(77,166,255,0.3); margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--navy);
+  }
+  body.dark-mode .family-avatar { background: #2a3660; }
+  .family-card h4 { font-family: 'Cinzel', serif; font-size: 0.88rem; color: var(--navy); letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  body.dark-mode .family-card h4 { color: #eee; }
+  .family-card span { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--sky); text-transform: uppercase; }
+
+  /* JOIN */
+  .join { background: var(--bg-section); padding: 8rem 2rem; }
+  .join-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .join-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+  .join-card {
+    background: rgba(255,255,255,0.12); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2.5rem 2rem; text-align: center;
+    box-shadow: 0 0 2px 1px rgba(77,166,255,0.1); transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .join-card:hover { border-color: var(--sky); box-shadow: 0 0 10px 3px rgba(77,166,255,0.3); transform: translateY(-4px); }
+  .join-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, transparent, var(--sky), transparent); opacity: 0; transition: opacity 0.3s; }
+  .join-card:hover::after { opacity: 1; }
+  body.dark-mode .join-card { background: rgba(77,166,255,0.2); border-color: rgba(77,166,255,0.2); }
+  .join-card-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .join-card h3 { font-family: 'Cinzel', serif; font-size: 0.92rem; color: var(--navy); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  body.dark-mode .join-card h3 { color: #eee; }
+  .join-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1.5rem; }
+  body.dark-mode .join-card p { color: #aaa; }
+  .join-link { display: inline-block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sky); text-decoration: none; border-bottom: 1px solid rgba(77,166,255,0.4); padding-bottom: 2px; transition: border-color 0.2s; }
+  .join-link:hover { border-color: var(--sky); }
+
+  /* PRAYER TIMES */
+  .times-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; margin-bottom: 2.5rem; }
+  .time-block {
+    background: rgba(255,255,255,0.52); border-radius: 20px; padding: 1.8rem 1.2rem;
+    text-align: center; border: 1px solid var(--card-border);
+    box-shadow: 0 0 2px 1px rgba(77,166,255,0.08); transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .time-block:hover { box-shadow: 0 0 8px 3px rgba(77,166,255,0.25); transform: scale(1.02); }
+  body.dark-mode .time-block { background: rgba(77,166,255,0.2); border-color: rgba(77,166,255,0.2); }
+  .time-day { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--sky); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .time-hour { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--navy); font-style: italic; }
+  body.dark-mode .time-hour { color: #eee; }
+  .time-note { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.08em; margin-top: 0.4rem; }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(77,166,255,0.2); padding: 4rem 2rem 2rem; }
+  body.dark-mode footer { background: #141e38; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+  .footer-brand .nav-logo-footer { font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 0.15em; color: #fff; display: block; margin-bottom: 1rem; text-decoration: none; }
+  .footer-brand p { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(255,255,255,0.6); font-style: italic; line-height: 1.7; }
+  .footer-col h5 { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--sky); text-transform: uppercase; margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--sky); }
+  .footer-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MODAL OVERLAY ── */
+  .rama-modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 999999;
+    background: rgba(10, 16, 40, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  .rama-modal-overlay.open { display: flex; }
+
+  .rama-modal {
+    background: linear-gradient(145deg, #1e2a4a, #242f58);
+    border: 1px solid rgba(77,166,255,0.25);
+    border-radius: 20px;
+    padding: 2.5rem 2.5rem 2rem;
+    width: 100%; max-width: 540px;
+    position: relative; z-index: 2;
+    box-shadow: 0 0 60px rgba(77,166,255,0.15), 0 0 2px rgba(77,166,255,0.3);
+    margin: auto;
+  }
+  .rama-modal::before {
+    content: 'RAMA';
+    position: absolute; font-family: 'Cinzel', serif;
+    font-size: 10rem; font-weight: 700;
+    color: rgba(77,166,255,0.04);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    white-space: nowrap; pointer-events: none; user-select: none;
+    border-radius: 20px; overflow: hidden;
+  }
+  .rama-modal::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, transparent, #4da6ff, #33336b, #4da6ff, transparent);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .rm-close {
+    position: absolute; top: 1rem; right: 1.2rem;
+    background: none; border: none; color: rgba(166,199,223,0.5);
+    font-size: 1.4rem; cursor: pointer; line-height: 1; z-index: 10;
+    transition: color 0.2s;
+  }
+  .rm-close:hover { color: #4da6ff; }
+
+  .rm-eyebrow { font-family: 'Jost', sans-serif; font-size: 0.6rem; letter-spacing: 0.35em; color: #4da6ff; text-transform: uppercase; text-align: center; margin-bottom: 0.5rem; opacity: 0.9; }
+  .rm-title { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: #eee; text-align: center; letter-spacing: 0.05em; margin-bottom: 0.3rem; text-shadow: 0 0 30px rgba(77,166,255,0.3); }
+  .rm-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: rgba(166,199,223,0.8); text-align: center; margin-bottom: 1.8rem; }
+
+  .rm-steps { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 2rem; }
+  .rm-step { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rm-step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid rgba(77,166,255,0.35);
+    background: rgba(255,255,255,0.04);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 0.65rem; color: rgba(166,199,223,0.5);
+    transition: all 0.4s;
+  }
+  .rm-step-dot.active { border-color: #4da6ff; background: rgba(77,166,255,0.15); color: #4da6ff; box-shadow: 0 0 10px rgba(77,166,255,0.25); }
+  .rm-step-dot.done { border-color: #4da6ff; background: #4da6ff; color: #1a2240; }
+  .rm-step-label { font-family: 'Jost', sans-serif; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(166,199,223,0.4); transition: color 0.4s; }
+  .rm-step-label.active { color: #4da6ff; }
+  .rm-step-line { width: 50px; height: 1px; background: rgba(77,166,255,0.2); margin: 0 4px; margin-bottom: 20px; }
+
+  .rm-page { display: none; position: relative; z-index: 3; }
+  .rm-page.active { display: block; }
+
+  .rm-field { margin-bottom: 1.2rem; }
+  .rm-label { font-family: 'Jost', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(166,199,223,0.7); display: block; margin-bottom: 0.45rem; }
+  .rm-input, .rm-select, .rm-textarea {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(77,166,255,0.2); border-radius: 10px;
+    padding: 0.7rem 1rem; color: #eee; font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s; box-sizing: border-box;
+  }
+  .rm-input::placeholder, .rm-textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .rm-input:focus, .rm-select:focus, .rm-textarea:focus { border-color: rgba(77,166,255,0.6); box-shadow: 0 0 0 3px rgba(77,166,255,0.1); }
+  .rm-select { appearance: none; cursor: pointer; }
+  .rm-select option { background: #1a2240; color: #eee; }
+  .rm-textarea { resize: vertical; min-height: 80px; }
+  .rm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .rm-check-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .rm-check {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.55rem 0.9rem; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(77,166,255,0.15); border-radius: 8px; cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+    font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; color: rgba(200,220,240,0.9);
+  }
+  .rm-check:hover { border-color: rgba(77,166,255,0.4); background: rgba(77,166,255,0.07); }
+  .rm-check input[type=checkbox] { accent-color: #4da6ff; width: 14px; height: 14px; }
+  .rm-check.checked { border-color: rgba(77,166,255,0.5); background: rgba(77,166,255,0.1); }
+
+  .rm-btns { display: flex; gap: 0.8rem; margin-top: 1.8rem; align-items: center; justify-content: space-between; }
+  .rm-btn-back {
+    font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.65rem 1.4rem; background: transparent; color: rgba(166,199,223,0.7);
+    border: 1px solid rgba(77,166,255,0.2); border-radius: 8px; cursor: pointer; transition: all 0.3s;
+  }
+  .rm-btn-back:hover { border-color: rgba(77,166,255,0.5); color: #4da6ff; }
+  .rm-btn-next {
+    font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.75rem 2rem; background: #33336b; color: #fff; border: none; border-radius: 10px;
+    cursor: pointer; transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 0 15px rgba(51,51,107,0.4);
+    margin-top: -2%;
+  }
+  .rm-btn-next:hover { background: #4a4a99; transform: translateY(-2px); box-shadow: 0 0 20px rgba(77,166,255,0.25); }
+  .rm-btn-next.submit-btn { background: #1d6b3e; }
+  .rm-btn-next.submit-btn:hover { background: #268a4f; }
+
+  .rm-verse {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem;
+    color: rgba(166,199,223,0.55); text-align: center; margin-top: 1.5rem; line-height: 1.7;
+    border-top: 1px solid rgba(77,166,255,0.1); padding-top: 1rem; position: relative; z-index: 3;
+  }
+
+  .rm-success { text-align: center; padding: 1rem 0; }
+  .rm-success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(29,107,62,0.2); border: 1px solid rgba(40,160,90,0.4);
+    margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: #5de6a0;
+  }
+  .rm-success h3 { font-family: 'Cinzel', serif; font-size: 1.3rem; color: #eee; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+  .rm-success p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: rgba(166,199,223,0.75); line-height: 1.7; font-style: italic; }
+  .rm-tag-summary { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 1.2rem 0; }
+  .rm-tag-pill { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4da6ff; border: 1px solid rgba(77,166,255,0.3); padding: 0.25rem 0.7rem; border-radius: 999px; font-family: 'Jost', sans-serif; }
+
+  .rm-error { color: #f0777a; font-size: 0.7rem; margin-top: 0.3rem; font-family: 'Jost', sans-serif; display: none; }
+  .rm-field.invalid .rm-input, .rm-field.invalid .rm-select, .rm-field.invalid .rm-textarea { border-color: rgba(240,119,122,0.6); }
+  .rm-field.invalid .rm-error { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-content { margin-top: -10%; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .about-grid, .rama-grid, .founder-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .join-cards { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .logo { width: 10%; }
+  }
+  @media (max-width: 600px) {
+    .hero-content { margin-top: -10%; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .logo { width: 10%; }
+    nav { padding: 0.8rem 1.2rem; }
+    section, .section-inner { padding: 4rem 1.2rem; }
+    .hero { padding: 5rem 1.2rem 3rem; }
+    .nav-links.active {
+      display: flex; flex-direction: column;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--header-bg); padding: 1.5rem 2rem; gap: 1rem;
+      border-bottom: 1px solid rgba(77,166,255,0.2);
+    }
+    .rm-row { grid-template-columns: 1fr; }
+    .rama-modal { padding: 2rem 1.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <img src="/images/logo.png" class="logo">
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rama">Rama School</a></li>
+    <li><a href="#founder">Leadership</a></li>
+    <li><a href="#join">Join Us</a></li>
+  </ul>
+  <div style="display:flex; align-items:center; gap:1rem;">
+    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light/dark mode">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="Home">
+  <div class="hero-particles" id="particles"></div>
+  <div class="cross-symbol"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><b>Where Heaven Touches Earth</b></p>
+    <h1 class="hero-title">The Mercy <span>Seat</span> Network</h1>
+    <p class="hero-subtitle-script">Prayer & The Word · Rama School of Prophets</p>
+    <blockquote class="hero-verse">
+      "And there I will meet with thee, and I will commune with thee from above the mercy seat…"
+      <cite>— Exodus 25:22</cite>
+    </blockquote>
+    <div class="hero-btns">
+      <a href="#join" class="btn-primary">Join the Prayer Community</a>
+      <a href="#about" class="btn-outline">Our Mission</a>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <p class="quote-text">"The house of prayer is not a building, it is a people set ablaze, standing between heaven and earth on behalf of a generation."</p>
+  <p class="quote-ref">— Mercy Seat Network</p>
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="padding: 6rem 2rem;">
+  <div class="about-inner">
+    <p class="section-label"><b>Our Calling</b></p>
+    <h2 class="section-title">A Network Born in the Place of Prayer</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text-block reveal">
+        <p>The Mercy Seat Network is a global prayer ministry called to stand before the throne of God on behalf of nations, cities, families, and souls. We believe that the mercy seat, the place of divine encounter, is accessible to every believer, and that consistent, fervent prayer changes everything.</p>
+        <p>We are a community of intercessors, prophets, teachers, and seekers who gather regularly to pray, to receive the Word, and to train a generation of believers to carry heaven's agenda into the earth.</p>
+      </div>
+      <div class="reveal">
+        <div class="about-card">
+          <p class="about-card-title">Our Confession</p>
+          <p>"We are called to pray without ceasing for the church, for the nations, for revival, for the harvest. The Mercy Seat is not a place we visit; it is a posture we carry."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="pillars-inner">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">The Three Pillars</h2>
+    <div class="section-line"></div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <span class="pillar-number">01</span>
+        <div class="pillar-icon"></div>
+        <h3>Intercession</h3>
+        <p>Corporate and personal prayer sessions that create a canopy of intercession over families, cities, and nations. We pray with urgency, faith, and love.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-number">02</span>
+        <div class="pillar-icon"></div>
+        <h3>The Word</h3>
+        <p>Sound biblical teaching and prophetic revelation that grounds our prayer in truth. We feed on the Word so that our prayers carry heavenly authority.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-number">03</span>
+        <div class="pillar-icon"></div>
+        <h3>Prophetic Training</h3>
+        <p>Through the Rama School of Prophets, we raise up voices who hear God clearly and carry His heart with precision and character.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RAMA SCHOOL -->
+<div class="rama" id="rama">
+  <div class="rama-bg-text">RAMA</div>
+  <div class="rama-inner">
+    <p class="section-label">School of the Prophets</p>
+    <h2 class="section-title">Rama School of Prophets</h2>
+    <div class="section-line"></div>
+    <div class="rama-grid">
+      <div class="rama-badge reveal">
+        <p class="rama-badge-title">Est. in the Spirit of Samuel</p>
+        <p class="rama-badge-name">Rama School of Prophets</p>
+        <p class="rama-badge-sub">Training · Activation · Deployment</p>
+      </div>
+      <div class="rama-content reveal">
+        <h3>Raising a Prophetic Generation</h3>
+        <p>Named after the city where Samuel gathered and trained the prophets of Israel, the Rama School of Prophets is a dedicated training ground for those called to the prophetic ministry.</p>
+        <p>Through structured teaching, mentorship, activation, and accountability, we cultivate prophets who are both accurate in their gift and deeply rooted in the fear of the Lord. Our goal is not spectacle, it is fruitfulness.</p>
+        <p>Whether you are newly aware of a prophetic stirring or are seeking to sharpen a gift already in operation, Rama is your school.</p>
+        <div class="rama-tags">
+          <span class="rama-tag">Prophetic Foundations</span>
+          <span class="rama-tag">Dream Interpretation</span>
+          <span class="rama-tag">Intercession</span>
+          <span class="rama-tag">The Seer Realm</span>
+          <span class="rama-tag">Character &amp; Integrity</span>
+          <span class="rama-tag">The Written Word</span>
+        </div>
+        <button onclick="openModal()" class="btn-primary" style="margin-top:5%; cursor:pointer;">Join School</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="founder" id="founder">
+  <div class="founder-inner">
+    <p class="section-label">Leadership</p>
+    <h2 class="section-title">Meet Our Founder</h2>
+    <div class="section-line"></div>
+    <div class="founder-grid">
+      <div class="founder-text reveal">
+        <h3>[Founder's Name]</h3>
+        <p class="founder-role">Founder & Senior Minister, The Mercy Seat Network</p>
+        <p>........</p>
+        <p>.....</p>
+        <p>....</p>
+        <a href="https://michealachilihu.com/" class="btn-primary" target="_blank">See Portfolio</a>
+        <br>
+        <h3 style="font-size:1.2rem; margin-top:1rem;">[Founder's Wife's Name]</h3>
+        <p class="founder-role"></p>
+        <p>.....</p>
+      </div>
+      <div class="reveal">
+        <div class="founder-photo-frame">
+          <div class="founder-photo-placeholder">
+            <span class="placeholder-icon"></span>
+            <p>Photo of Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div class="join" id="join">
+  <div class="join-inner">
+    <p class="section-label">Come &amp; Pray With Us</p>
+    <h2 class="section-title">Join the Network</h2>
+    <div class="section-line"></div>
+    <p class="section-intro">We gather across platforms to pray, receive the Word, and sharpen one another. Find your place in the community below.</p>
+    <div class="join-cards">
+      <div class="join-card reveal">
+        <div class="join-card-icon"></div>
+        <h3>WhatsApp Community</h3>
+        <p>Join our active prayer WhatsApp groups, receive daily prayer points, prophetic words, and connect with intercessors around the world.</p>
+        <a href="https://wa.me/YOURWHATSAPPLINK" class="join-link" target="_blank">Join on WhatsApp →</a>
+      </div>
+      <div class="join-card reveal">
+        <div class="join-card-icon"></div>
+        <h3>Zoom Prayer Meetings</h3>
+        <p>Join our live Zoom sessions for corporate intercession, teaching from the Word, and prophetic ministry. All are welcome.</p>
+        <a href="https://zoom.us/j/YOURZOOMLINK" class="join-link" target="_blank">Join on Zoom →</a>
+      </div>
+    </div>
+    <p class="section-label" style="margin-top:2rem;">Prayer Schedule</p>
+    <div class="times-grid">
+      <div class="time-block"><p class="time-day">Monday</p><p class="time-hour">6:00 AM</p><p class="time-note">Morning Intercession</p></div>
+      <div class="time-block"><p class="time-day">Wednesday</p><p class="time-hour">7:00 PM</p><p class="time-note">The Word & Prayer</p></div>
+      <div class="time-block"><p class="time-day">Friday</p><p class="time-hour">10:00 PM</p><p class="time-note">Night Watch</p></div>
+      <div class="time-block"><p class="time-day">Saturday</p><p class="time-hour">8:00 AM</p><p class="time-note">Rama School Session</p></div>
+    </div>
+    <p style="font-size:0.72rem; letter-spacing:0.1em; color:var(--text-muted); margin-top:1rem;">* All times in West Africa Time (WAT). Update schedule to reflect actual meeting times.</p>
+    <div style="margin-top:2.5rem;">
+      <a href="https://wa.me/YOURWHATSAPPLINK" class="btn-primary" target="_blank">Join the WhatsApp Prayer Group</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo-footer">The Mercy Seat Network</a>
+      <p>"A house of prayer for all nations, rising in intercession, grounded in the Word, activated in the prophetic."</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rama">Rama School</a></li>
+        <li><a href="#founder">Leadership</a></li>
+        <li><a href="#join">Join Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="https://wa.me/YOURWHATSAPPLINK" target="_blank">WhatsApp Group</a></li>
+        <li><a href="https://zoom.us/j/YOURZOOMLINK" target="_blank">Zoom Meetings</a></li>
+        <li><a href="mailto:info@michealachilihu.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Mercy Seat Network · A ministry of Micheal Achilihu</p>
+    <p>Built with faith · All rights reserved</p>
+  </div>
+</footer>
+
+<!-- REGISTRATION MODAL -->
+<div class="rama-modal-overlay" id="ramaModal">
+  <div class="rama-modal" style="color:white;">
+    <button class="rm-close" onclick="closeModal()" aria-label="Close">x</button>
+
+    <p class="rm-eyebrow">Enrolment · Rama School of Prophet</p>
+
+    <div class="rm-steps" id="rmSteps">
+      <div class="rm-step">
+        <div class="rm-step-dot active" id="dot1">1</div>
+        <div class="rm-step-label active" id="lbl1">Identity</div>
+      </div>
+      <div class="rm-step-line"></div>
+      <div class="rm-step">
+        <div class="rm-step-dot" id="dot2">2</div>
+        <div class="rm-step-label" id="lbl2">Background</div>
+      </div>
+      <div class="rm-step-line"></div>
+      <div class="rm-step">
+        <div class="rm-step-dot" id="dot3">3</div>
+        <div class="rm-step-label" id="lbl3">Calling</div>
+      </div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="rm-page active" style="color:white;">
+      <div class="rm-row">
+        <div class="rm-field" id="f-fname">
+          <label class="rm-label">First Name</label>
+          <input class="rm-input" id="fname" type="text" placeholder="e.g. Grace">
+          <p class="rm-error">Please enter your first name</p>
+        </div>
+        <div class="rm-field" id="f-lname">
+          <label class="rm-label">Last Name</label>
+          <input class="rm-input" id="lname" type="text" placeholder="e.g. Olorunfemi">
+          <p class="rm-error">Please enter your last name</p>
+        </div>
+      </div>
+      <div class="rm-field" id="f-email">
+        <label class="rm-label">Email Address</label>
+        <input class="rm-input" id="email" type="email" placeholder="you@example.com">
+        <p class="rm-error">Please enter a valid email address</p>
+      </div>
+      <div class="rm-field" id="f-phone">
+        <label class="rm-label">WhatsApp / Phone Number</label>
+        <input class="rm-input" id="phone" type="tel" placeholder="+234 800 000 0000">
+        <p class="rm-error">Please enter your phone number</p>
+      </div>
+      <div class="rm-row">
+        <div class="rm-field" id="f-country">
+          <label class="rm-label">Country</label>
+          <input class="rm-input" id="country" type="text" placeholder="e.g. Nigeria">
+          <p class="rm-error">Please enter your country</p>
+        </div>
+        <div class="rm-field" id="f-city">
+          <label class="rm-label">City / State</label>
+          <input class="rm-input" id="city" type="text" placeholder="e.g. Lagos">
+          <p class="rm-error">Please enter your city</p>
+        </div>
+      </div>
+      <div class="rm-btns">
+        <span></span>
+        <button class="rm-btn-next" onclick="goNext(1)">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="rm-page" style="color:white;">
+      <div class="rm-field" id="f-church">
+        <label class="rm-label">Home Church / Fellowship</label>
+        <input class="rm-input" id="church" type="text" placeholder="Name of your church or fellowship">
+        <p class="rm-error">Please enter your church name</p>
+      </div>
+      <div class="rm-field" id="f-how">
+        <label class="rm-label">How did you hear about us?</label>
+        <select class="rm-select" id="how">
+          <option value="">— Select —</option>
+          <option>WhatsApp Group</option>
+          <option>Friend / Family</option>
+          <option>Social Media</option>
+          <option>Church Announcement</option>
+          <option>Website</option>
+          <option>Other</option>
+        </select>
+        <p class="rm-error">Please select an option</p>
+      </div>
+      <div class="rm-field" id="f-experience">
+        <label class="rm-label">Prophetic / Prayer Experience</label>
+        <select class="rm-select" id="experience">
+          <option value="">— Select your level —</option>
+          <option>New: just beginning to sense God's call</option>
+          <option>Some: active in prayer &amp; intercession</option>
+          <option>Intermediate: some prophetic activation</option>
+          <option>Advanced: operating in prophetic ministry</option>
+        </select>
+        <p class="rm-error">Please select your experience level</p>
+      </div>
+      <div class="rm-btns">
+        <button class="rm-btn-back" onclick="goBack(2)">← Back</button>
+        <button class="rm-btn-next" onclick="goNext(2)">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="rm-page" style="color:white;">
+      <div class="rm-field">
+        <label class="rm-label">Areas of Interest (select all that apply)</label>
+        <div class="rm-check-group" id="interests">
+          <label class="rm-check"><input type="checkbox" value="Prophetic Foundations"> Prophetic Foundations</label>
+          <label class="rm-check"><input type="checkbox" value="Dream Interpretation"> Dream Interpretation</label>
+          <label class="rm-check"><input type="checkbox" value="Intercession"> Intercession &amp; Prayer</label>
+          <label class="rm-check"><input type="checkbox" value="The Seer Realm"> The Seer Realm</label>
+          <label class="rm-check"><input type="checkbox" value="Character & Integrity"> Character &amp; Integrity</label>
+          <label class="rm-check"><input type="checkbox" value="The Written Word"> The Written Word</label>
+        </div>
+      </div>
+      <div class="rm-field" id="f-testimony">
+        <label class="rm-label">Briefly share what draws you to this school</label>
+        <textarea class="rm-textarea" id="testimony" placeholder="What has God been saying to you?"></textarea>
+        <p class="rm-error">Please share a brief statement</p>
+      </div>
+      <div class="rm-btns">
+        <button class="rm-btn-back" onclick="goBack(3)">← Back</button>
+        <button class="rm-btn-next submit-btn" onclick="submitForm()">Enrol Now</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="pageSuccess" class="rm-page">
+      <div class="rm-success">
+        <h3>You Have Been Enrolled</h3>
+        <p>Welcome to the Rama School of Prophets, <span id="successName"></span>. A confirmation email is on its way to you.</p>
+        <div class="rm-tag-summary" id="successTags"></div>
+        <p style="margin-top:1rem;">"And Samuel told him all the words, and hid nothing from him." — 1 Sam 3:18</p>
+        <button class="rm-btn-next" onclick="closeModal()" style="margin-top:1.5rem;">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // PARTICLES
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (8 + Math.random() * 20) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.width = p.style.height = (Math.random() > 0.4 ? 3 : 2) + 'px';
+    container.appendChild(p);
+  }
+
+  // NAVBAR SCROLL
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // DARK MODE
+  const modeToggle = document.getElementById('modeToggle');
+  const body = document.body;
+  const savedMode = localStorage.getItem('msn-theme');
+  if (savedMode === 'dark') body.classList.add('dark-mode');
+  modeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    localStorage.setItem('msn-theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+  });
+
+  // MOBILE NAV
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // MODAL OPEN / CLOSE
+  function openModal() {
+    document.getElementById('ramaModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('ramaModal').classList.remove('open');
+    document.body.style.overflow = '';
+    // Reset form after closing
+    setTimeout(resetForm, 400);
+  }
+  function resetForm() {
+    document.querySelectorAll('.rm-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page1').classList.add('active');
+    document.getElementById('rmSteps').style.display = 'flex';
+    document.getElementById('rmVerse').style.display = 'block';
+    document.querySelectorAll('.rm-input, .rm-textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.rm-select').forEach(el => el.selectedIndex = 0);
+    document.querySelectorAll('.rm-check').forEach(el => el.classList.remove('checked'));
+    document.querySelectorAll('.rm-check input').forEach(el => el.checked = false);
+    document.querySelectorAll('.rm-field').forEach(el => el.classList.remove('invalid'));
+    updateSteps(1);
+  }
+
+  // Close when clicking backdrop
+  document.getElementById('ramaModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Close with Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // CHECKBOX TOGGLE
+  document.querySelectorAll('.rm-check').forEach(function(label) {
+    label.addEventListener('click', function() {
+      this.classList.toggle('checked');
+      const cb = this.querySelector('input[type=checkbox]');
+      cb.checked = !cb.checked;
+    });
+  });
+
+  // VALIDATION
+  function validatePage(page) {
+    let valid = true;
+    if (page === 1) {
+      [['fname','f-fname'],['lname','f-lname'],['phone','f-phone'],['country','f-country'],['city','f-city']].forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        const fe = document.getElementById(pair[1]);
+        if (!el.value.trim()) { fe.classList.add('invalid'); valid = false; }
+        else fe.classList.remove('invalid');
+      });
+      const emailEl = document.getElementById('email');
+      const emailFe = document.getElementById('f-email');
+      if (!emailEl.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { emailFe.classList.add('invalid'); valid = false; }
+      else emailFe.classList.remove('invalid');
+    }
+    if (page === 2) {
+      [['church','f-church'],['how','f-how'],['experience','f-experience']].forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        const fe = document.getElementById(pair[1]);
+        if (!el.value.trim()) { fe.classList.add('invalid'); valid = false; }
+        else fe.classList.remove('invalid');
+      });
+    }
+    if (page === 3) {
+      const t = document.getElementById('testimony');
+      const ft = document.getElementById('f-testimony');
+      if (!t.value.trim()) { ft.classList.add('invalid'); valid = false; }
+      else ft.classList.remove('invalid');
+    }
+    return valid;
+  }
+
+  function goNext(current) {
+    if (!validatePage(current)) return;
+    showPage(current + 1);
+    updateSteps(current + 1);
+  }
+  function goBack(current) {
+    showPage(current - 1);
+    updateSteps(current - 1);
+  }
+  function showPage(n) {
+    document.querySelectorAll('.rm-page').forEach(p => p.classList.remove('active'));
+    const p = document.getElementById('page' + n);
+    if (p) p.classList.add('active');
+  }
+  function updateSteps(active) {
+    [1,2,3].forEach(function(i) {
+      const dot = document.getElementById('dot' + i);
+      const lbl = document.getElementById('lbl' + i);
+      dot.classList.remove('active','done');
+      lbl.classList.remove('active');
+      if (i < active) { dot.classList.add('done'); dot.textContent = '✓'; }
+      else if (i === active) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
+      else dot.textContent = i;
+    });
+  }
+
+  function submitForm() {
+    if (!validatePage(3)) return;
+    const fname = document.getElementById('fname').value.trim();
+    const interests = Array.from(document.querySelectorAll('#interests .checked input')).map(i => i.value);
+
+    // ── PLUG YOUR BACKEND FETCH HERE ──
+    // fetch('/api/register', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({
+    //     fname, lname: document.getElementById('lname').value.trim(),
+    //     email: document.getElementById('email').value.trim(),
+    //     phone: document.getElementById('phone').value.trim(),
+    //     country: document.getElementById('country').value.trim(),
+    //     city: document.getElementById('city').value.trim(),
+    //     church: document.getElementById('church').value.trim(),
+    //     how: document.getElementById('how').value,
+    //     experience: document.getElementById('experience').value,
+    //     interests,
+    //     testimony: document.getElementById('testimony').value.trim()
+    //   })
+    // });
+
+    document.getElementById('successName').textContent = fname;
+    const tagContainer = document.getElementById('successTags');
+    tagContainer.innerHTML = '';
+    (interests.length ? interests : ['Prophetic Foundations']).forEach(function(tag) {
+      const pill = document.createElement('span');
+      pill.className = 'rm-tag-pill';
+      pill.textContent = tag;
+      tagContainer.appendChild(pill);
+    });
+
+    document.querySelectorAll('.rm-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('pageSuccess').classList.add('active');
+    document.getElementById('rmSteps').style.display = 'none';
+    document.getElementById('rmVerse').style.display = 'none';
+    [1,2,3].forEach(function(i) {
+      const dot = document.getElementById('dot' + i);
+      dot.classList.add('done'); dot.textContent = '✓';
+    });
+  }
+</script>
+</body>
+</html>
