@@ -1,0 +1,18 @@
+# Local backups stay on this computer only
+backups/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.temp/
+.wrangler/
+
+# Operating system clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Tools
+node_modules/

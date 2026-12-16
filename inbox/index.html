@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox | Micheal Achilihu</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1634">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/site/favicon-32.png?v=7">
+<link rel="apple-touch-icon" href="../images/site/apple-touch-icon.png?v=7">
+<link rel="stylesheet" href="../assets/inbox.css?v=2">
+</head>
+<body>
+
+<main class="login" id="login">
+  <div class="side">
+    <a class="brand" href="../">Micheal Achilihu</a>
+    <h1>Every message, <i>in one calm place.</i></h1>
+    <p class="small">Private inbox for michealachilihu.com</p>
+  </div>
+  <div class="main">
+    <form class="card" id="signin" novalidate>
+      <p class="label">Private</p>
+      <h2>Sign in to your inbox</h2>
+      <p class="intro">Messages sent through your contact form are kept here. Only you can see them.</p>
+      <label class="field">Email<input id="email" type="email" autocomplete="username" required></label>
+      <label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn fill" type="submit" id="go">Sign in</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <div class="notice" id="setup" hidden><b>The inbox isn’t available yet.</b> <span class="dev" hidden>Add the Supabase address and public key to <code>assets/config.js</code>, then reload. <a href="?demo">See sample messages</a></span></div>
+    </form>
+  </div>
+</main>
+
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <div class="in">
+      <div class="brand">Micheal Achilihu<span>Inbox</span></div>
+      <div class="who"><span class="email" id="who"></span><button class="btn small" type="button" id="out">Sign out</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Contact form</p>
+        <h1 id="title">Messages</h1>
+      </div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" aria-pressed="true" data-show="all">All</button>
+          <button type="button" aria-pressed="false" data-show="unread">Unread</button>
+        </div>
+        <span class="count" id="count"></span>
+        <button class="btn small line" type="button" id="refresh">Refresh</button>
+      </div>
+    </div>
+    <ul class="list" id="list" aria-live="polite"></ul>
+  </main>
+</div>
+
+<script src="../assets/config.js?v=2" defer></script>
+<script src="../assets/vendor/supabase-js-2.120.1.js" defer></script>
+<script src="../assets/inbox.js?v=2" defer></script>
+</body>
+</html>

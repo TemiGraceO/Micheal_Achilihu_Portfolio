@@ -1,0 +1,5 @@
+# Supabase settings for this project's Edge Function.
+# The contact form calls send-message with the public (publishable) key only,
+# so the function must not demand a signed-in user's token.
+[functions.send-message]
+verify_jwt = false

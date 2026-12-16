@@ -1,0 +1,18 @@
+# Cloudflare Pages redirects for michealachilihu.com (this file itself is never served)
+
+# The old Mercy Seat Network page now lives on the ministry's own site
+/mercy-seat-network     https://www.mercyseatnetwork.com/connect/  301
+/mercy-seat-network/*   https://www.mercyseatnetwork.com/connect/  301
+
+# The previous version of this site
+/index-old              /  301
+/index-old.html         /  301
+
+# Files that belong to the project but must never be served
+/.git/*                 /  301
+/.gitignore             /  301
+/backups/*              /  301
+/supabase/*             /  301
+/docs/*                 /  301
+/README.md              /  301
+/tests/*               /  301
