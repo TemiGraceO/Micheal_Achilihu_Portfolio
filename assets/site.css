@@ -431,7 +431,6 @@ input:focus,select:focus,textarea:focus{background:#fff}
 
 /* about: scannable emphasis, sign-off, pull-quote rule, interactive career path */
 .sign{display:flex;align-items:center;gap:14px;margin:6px 0 0!important;font:italic 400 24px/1.2 var(--serif);color:var(--navy);letter-spacing:-.01em}
-.sign::before{content:"";width:44px;height:1px;background:var(--gold)}
 .path{margin-top:38px}
 .path .label{margin:0 0 22px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bronze)}
 .path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;position:relative}
