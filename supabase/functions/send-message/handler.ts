@@ -3,7 +3,7 @@
 
 export type Env = {
   SUPABASE_URL?: string;
-  SUPABASE_SERVICE_ROLE_KEY?: string; // provided automatically by Supabase; never sent to browsers
+  SUPABASE_SERVICE_ROLE_KEY?: string; // the server-side database key (sb_secret_ or legacy service_role); never sent to browsers
   TURNSTILE_SECRET_KEY?: string;      // Cloudflare Turnstile secret key
   RESEND_API_KEY?: string;            // optional: sends the notification email from the server
   CONTACT_TO_EMAIL?: string;          // where notifications go (your inbox)
@@ -79,11 +79,14 @@ async function verifyHuman(token: string, ip: string, env: Env, f: Fetch) {
 }
 
 const rest = (env: Env, path: string) => `${(env.SUPABASE_URL || '').replace(/\/$/, '')}/rest/v1/${path}`;
-const dbHeaders = (env: Env) => ({
-  apikey: env.SUPABASE_SERVICE_ROLE_KEY || '',
-  Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY || ''}`,
-  'Content-Type': 'application/json',
-});
+// New secret keys (sb_secret_...) go only in the apikey header; Supabase rejects them as a Bearer token.
+// Legacy service_role keys are JWTs (they start with eyJ) and also go in Authorization, as before.
+const dbHeaders = (env: Env): Record<string, string> => {
+  const key = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const h: Record<string, string> = { apikey: key, 'Content-Type': 'application/json' };
+  if (key.startsWith('eyJ')) h.Authorization = `Bearer ${key}`;
+  return h;
+};
 
 async function recentCount(hash: string, env: Env, f: Fetch) {
   const since = new Date(Date.now() - LIMIT_MINUTES * 60_000).toISOString();

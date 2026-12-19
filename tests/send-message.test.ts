@@ -44,3 +44,12 @@ Deno.test('database down but email sent: still accepted', async () => { const r 
 Deno.test('database down and no email: 500 so the site falls back', async () => { const r = await handle(post(good), ENV, mock({ dbOk: false }).f); eq(r.status, 500, 'status'); eq((await r.json()).error, 'save_failed', 'err'); });
 Deno.test('limit counter failure never blocks a person', async () => { const r = await handle(post(good), ENV, mock({ countFail: true }).f); eq(r.status, 200, 'status'); });
 Deno.test('validate keeps limits', () => { eq(validate({ ...good, name: 'x'.repeat(201) }).errors, { name: 'too_long' }, 'name'); eq(validate({ ...good, message: 'x'.repeat(5001) }).errors, { message: 'too_long' }, 'msg'); eq(validate('nonsense').errors?.email, 'invalid', 'garbage'); });
+const dbCallHeaders = (m: ReturnType<typeof mock>) => new Headers(m.calls.find((c) => c.url.endsWith('/rest/v1/messages'))!.init!.headers as HeadersInit);
+Deno.test('new secret key goes in apikey only, never as a Bearer token', async () => {
+  const m = mock(); const r = await handle(post(good), { ...ENV, SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_abc' }, m.f); eq(r.status, 200, 'status');
+  const h = dbCallHeaders(m); eq(h.get('apikey'), 'sb_secret_abc', 'apikey'); eq(h.get('authorization'), null, 'no bearer');
+});
+Deno.test('legacy service_role key still sent as apikey and Bearer', async () => {
+  const m = mock(); const r = await handle(post(good), { ...ENV, SUPABASE_SERVICE_ROLE_KEY: 'eyJlegacy' }, m.f); eq(r.status, 200, 'status');
+  const h = dbCallHeaders(m); eq(h.get('apikey'), 'eyJlegacy', 'apikey'); eq(h.get('authorization'), 'Bearer eyJlegacy', 'bearer');
+});

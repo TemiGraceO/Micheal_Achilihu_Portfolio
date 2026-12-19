@@ -1,7 +1,11 @@
+# Files and folders Cloudflare must NOT upload to the public website (same format as .gitignore)
 supabase/
 backups/
-privacy/
 tests/
+.git/
+.wrangler/
+node_modules/
+README.md
 .env*
 *.ts
 *.tsx

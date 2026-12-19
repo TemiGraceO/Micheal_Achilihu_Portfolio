@@ -13,7 +13,7 @@ This file is never shown on the website (see `_redirects`).
 | `inbox/`, `assets/inbox.*` | The private inbox at `/inbox/` |
 | `assets/vendor/` | Supabase's sign-in library, stored here so the inbox never depends on another website |
 | `privacy/`, `404.html` | Privacy notice and the "page not found" page |
-| `connect/` | The link pages. **Do not change anything in this folder** |
+| `connect/` | The link pages (michealachilihu.com/connect). Restyle notes are inside each page's `panel-refine` style block |
 | `mercy-seat-network` | Old page, kept on purpose. Visitors to that address are sent to `mercyseatnetwork.com/connect/` by `_redirects` |
 | `_headers`, `_redirects` | Cloudflare rules: security headers, caching, redirects. Read by Cloudflare, never shown |
 | `supabase/` | Database setup and the `send-message` function. Never shown on the website |
@@ -27,14 +27,14 @@ This file is never shown on the website (see `_redirects`).
 3. In GitHub Desktop (or a terminal in this folder: `git add -A`, `git commit -m "what changed"`, `git push`), commit and push.
 4. Cloudflare Pages publishes the pushed version automatically within a minute or two. The live site then matches GitHub exactly.
 
-## Editing the testimonials
+## Switching on the testimonials
 
-Both are in `index.html`, under the Speaking section, and are live on the website:
+Both blocks are already built and hidden in `index.html`:
 
-* **Speaking testimonial (TACSFON):** search for `SPEAKING TESTIMONIAL` and replace the text inside `[ ]`. The comment there shows how to swap the placeholder for your photo.
-* **Mentee carousel:** search for `MENTORING TESTIMONIALS` and replace the text inside `[ ]` on each card. Delete or copy whole cards to change how many there are; the numbering for screen readers updates itself.
+* **Speaking testimonial (TACSFON):** search for `SPEAKING TESTIMONIAL`, replace the `[ ]` text, then delete the word `hidden` in the line under the comment.
+* **Mentee carousel:** search for `MENTORING TESTIMONIALS`, fill each card's `[ ]` text, delete cards you do not need (and update "of 10" in the remaining labels), then delete the word `hidden`.
 
-Whatever is in these blocks is public as soon as you publish, so replace every `[ ]` first. Only publish words people have agreed, in writing, to have on your site.
+Only publish words people have agreed, in writing, to have on your site.
 
 ## Contact form, database and inbox
 
@@ -55,7 +55,7 @@ Until `assets/config.js` is filled in, the form simply emails through Formspree,
 3. Back in SQL Editor run, with your own email in lower case:
    `insert into public.inbox_owners (email) values ('you@example.com') on conflict do nothing;`
 4. **Cloudflare Turnstile:** add a widget for `michealachilihu.com` and `www.michealachilihu.com`. Keep the Site Key and the Secret Key.
-5. **Edge Function:** in Supabase, Edge Functions, deploy a function named `send-message` with the two files in `supabase/functions/send-message/`. Turn **off** "Verify JWT" for it (the form uses only the public key).
+5. **Edge Function:** in Supabase, Edge Functions, Deploy a new function, Via Editor: name it `send-message`, replace the sample code with everything in `supabase/send-message-dashboard-copy.ts` (the two files in `supabase/functions/send-message/` joined into one), and deploy. Then turn **off** JWT verification for it (the form uses only the public key). Supabase gives the function its database key by itself; never paste a secret key anywhere.
 6. In Edge Functions, Secrets, add `TURNSTILE_SECRET_KEY` and `RATE_LIMIT_SALT` (any long random text). See `supabase/.env.example` for the optional email settings.
 7. Fill in `assets/config.js` with the Project URL, the **publishable** key and the Turnstile **Site** key, then publish.
 8. Optional, recommended: with Resend set up and tested, delete the old Formspree form so the only way in is through the human check.
