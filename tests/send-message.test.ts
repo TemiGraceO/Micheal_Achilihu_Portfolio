@@ -53,3 +53,17 @@ Deno.test('legacy service_role key still sent as apikey and Bearer', async () =>
   const m = mock(); const r = await handle(post(good), { ...ENV, SUPABASE_SERVICE_ROLE_KEY: 'eyJlegacy' }, m.f); eq(r.status, 200, 'status');
   const h = dbCallHeaders(m); eq(h.get('apikey'), 'eyJlegacy', 'apikey'); eq(h.get('authorization'), 'Bearer eyJlegacy', 'bearer');
 });
+Deno.test('database refusal is logged with its reason but no personal data, and the visitor still gets an answer', async () => {
+  const f = (async (url: string) => {
+    if (url.includes('turnstile')) return Response.json({ success: true, hostname: 'michealachilihu.com' });
+    if (url.includes('/rest/v1/')) return Response.json({ code: '42501', message: 'permission denied for table messages', details: 'Failing row contains (Ada Obi, ada@example.com, Hello there)' }, { status: 403 });
+    throw new Error('unexpected ' + url);
+  }) as typeof fetch;
+  const logs: string[] = []; const orig = console.log; console.log = (s: string) => logs.push(s);
+  const r = await handle(post(good), { ...ENV, SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_abc' }, f); console.log = orig;
+  eq(r.status, 500, 'status'); const all = logs.join('\n');
+  eq(all.includes('"step":"count"') && all.includes('"step":"save"'), true, 'both steps logged');
+  eq(all.includes('42501') && all.includes('permission denied for table messages'), true, 'reason logged');
+  eq(all.includes('"keyKind":"secret"'), true, 'key kind logged');
+  eq(/ada|hello|sb_secret_abc/i.test(all), false, 'no personal data or key in logs');
+});
