@@ -63,6 +63,67 @@ body{margin:0;min-height:100vh;font:16px/1.5 Figtree,system-ui,sans-serif;color:
  .hero{padding:16px 32px 0}
 }
 </style>
+<style>
+/* DESKTOP PHOTO PANEL: on laptops and larger screens the photos fill the left side and slide by
+   themselves every 5 seconds, a different set for each tab. Phones keep the photo strip above. */
+.side{display:none}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:minmax(340px,40%) minmax(0,1fr);align-items:start}
+ .hero{display:none}
+ .side{display:block;grid-column:1;grid-row:1;position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--navy2)}
+ .side::after{content:"";position:absolute;inset:0 0 0 auto;width:34%;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,22,52,0),var(--navy))}
+ .slides{position:absolute;inset:0;transition:opacity .6s ease,visibility .6s}
+ body[data-tab=micheal] .slides[data-for=mercy-seat-network],body[data-tab=mercy-seat-network] .slides[data-for=micheal]{opacity:0;visibility:hidden}
+ .strip{display:flex;height:100%;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+ .strip figure{flex:0 0 100%;height:100%;margin:0}
+ .strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%)}
+ .sdots{position:absolute;left:0;right:34%;bottom:22px;z-index:2;display:flex;justify-content:center;align-items:center;gap:6px}
+ .sdots>span{display:flex;gap:6px;padding:6px 9px;border-radius:999px;background:rgba(14,22,52,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ .sdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.6);cursor:pointer;transition:width .3s ease,background .3s ease}
+ .sdots button[aria-current=true]{width:20px;border-radius:999px;background:var(--gold)}
+ .sdots button:focus-visible,.spause:focus-visible{outline:2px solid #fff;outline-offset:3px}
+ .spause{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,22,52,.5);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ .spause svg{width:12px;height:12px}
+ .page{grid-column:2;grid-row:1;max-width:none;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px clamp(24px,4vw,64px) 22px}
+ .page>*{width:100%;max-width:880px;margin-inline:auto}
+ .page>.tabs{max-width:440px}
+ body[data-tab=mercy-seat-network] .page{padding-top:28px}
+ /* Mercy Seat Network tab: its photos now live in the left panel, so the card keeps just the mission words */
+ #mercy-seat-network .story img{display:none}
+ body #mercy-seat-network{grid-template-areas:"s s" "a a" "t t"}
+ .mission{text-align:left;border-top:0;padding:14px 18px 14px}
+ .mission::before{background-position:right 18px center;background-size:auto 70%}
+ #mercy-seat-network .live{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ #mercy-seat-network .watch{margin-top:0;grid-template-columns:auto auto}
+ #mercy-seat-network .watch .btn{min-height:36px;padding:0 16px}
+}
+/* between tablet and laptop widths the right side is narrow, so its sections stack in one column */
+@media(min-width:900px) and (max-width:1199px){
+ .panel{display:flex;flex-direction:column}
+ .page>*{max-width:560px}
+}
+@media (prefers-reduced-motion:reduce){.strip{transition:none}}
+</style>
+<aside class="side" aria-label="Photos">
+  <div class="slides" data-for="micheal" aria-label="Photos of Micheal">
+    <div class="strip">
+      <figure style="--pos:53% 8%"><img src="p2-suit.jpg" alt="Micheal in a navy suit outdoors" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:45% 12%"><img src="p1-jacket.jpg" alt="Micheal in a navy waistcoat, jacket over his shoulder" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:50% 20%"><img src="p4-smile.jpg" alt="Micheal smiling in a cream polo" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:48% 30%"><img src="p5-bench.jpg" alt="Micheal seated in a navy suit" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:42% 30%"><img src="p6-couple.jpg" alt="Micheal and his wife" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="sdots" role="group" aria-label="Choose a photo"></div>
+  </div>
+  <div class="slides" data-for="mercy-seat-network" aria-label="Photos of Mercy Seat Network">
+    <div class="strip">
+      <figure style="--pos:42% 30%"><img src="p6-couple.jpg" alt="Micheal and his wife, founders of Mercy Seat Network" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:50% 20%"><img src="p4-smile.jpg" alt="Micheal smiling in a cream polo" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure style="--pos:48% 30%"><img src="p5-bench.jpg" alt="Micheal seated in a navy suit" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="sdots" role="group" aria-label="Choose a photo"></div>
+  </div>
+</aside>
 <header class="hero" aria-label="Photos of Micheal">
   <div class="track" id="track">
     <figure class="ph" style="--pos:53% 1%"><img src="p2-suit.jpg" alt="Micheal in a navy suit outdoors" width="900" height="1200"></figure>
@@ -299,6 +360,153 @@ a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <p>© 2026 Micheal Chibueze Achilihu · Mercy Seat Network</p>
   </div>
 </main>
+<style id="panel-refine">
+/* RIGHT PANEL REFINEMENT (19 Dec 2026)
+   Restyles only the content side: name and role, tab switcher, cards, link tiles and footer.
+   The desktop photo panel (.side), the phone photo strip (.hero) and the photo viewer are not touched.
+   To go back to the previous look, delete this whole <style id="panel-refine"> block. */
+:root{
+ --ink:#e6e9f6;--muted:#b6bede;--hair:rgba(255,255,255,.09);--edge:rgba(255,255,255,.13);--goldline:rgba(242,197,107,.4);
+ --surface:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+ --surface-hi:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+ --lift:0 1px 0 rgba(255,255,255,.07) inset,0 18px 40px -24px rgba(0,0,0,.8);
+ --ease:cubic-bezier(.22,.7,.2,1);
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");
+ --shareic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E")
+}
+
+/* Name and role */
+.head h1{font-weight:600;letter-spacing:-.015em;line-height:1.08}
+.role{margin-top:5px;font-size:14.5px;color:var(--muted);letter-spacing:.01em}
+.role b{font-weight:600}
+
+/* Tab switcher: a gold pill that slides between the two tabs */
+.tabs{isolation:isolate;gap:4px;padding:5px;margin-bottom:20px;background:rgba(10,16,40,.86);border-color:var(--edge);
+ box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 14px 30px -16px rgba(0,0,0,.75);
+ backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.tabs::before{content:"";position:absolute;z-index:-1;top:5px;bottom:5px;left:5px;width:calc(50% - 7px);border-radius:999px;
+ background:linear-gradient(180deg,#f7d58e,#e8b24d);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 18px -8px rgba(242,197,107,.6);
+ transition:transform .45s var(--ease)}
+body[data-tab=mercy-seat-network] .tabs::before{transform:translateX(calc(100% + 4px))}
+.tab{position:relative;min-height:44px;font-weight:600;letter-spacing:.01em;color:#cfd5ef;transition:color .3s ease,background .2s ease}
+.tab[aria-selected=true]{background:transparent;color:#131c3a}
+@media(hover:hover){.tab[aria-selected=false]:hover{color:#fff;background:rgba(255,255,255,.06)}}
+
+/* Section labels */
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 11.5px/1 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--goldline),rgba(242,197,107,0))}
+
+/* Cards: soft glass with a fine edge */
+.panel{gap:20px}
+.card{border-radius:18px;background:var(--surface);border:1px solid var(--edge);box-shadow:var(--lift);
+ backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+
+/* Welcome card */
+.welcome{position:relative;padding:22px 22px 20px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.welcome::before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(242,197,107,0),var(--gold),rgba(242,197,107,0))}
+.welcome .hello{font:600 21px/1.25 Fraunces,Georgia,serif;letter-spacing:-.01em;color:#fff;margin-bottom:8px}
+.welcome p:not(.hello){text-wrap:pretty}
+.welcome .hope{margin-top:10px;font-weight:600;color:#fff}
+.welcome .verse{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--hair);font:italic 500 15px/1.45 Fraunces,Georgia,serif}
+
+/* Live prayer cards and buttons */
+.live{padding:16px}
+.live-top{gap:12px}
+.mark{width:44px;height:44px;border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -8px rgba(0,0,0,.7)}
+.mark img{height:30px}
+.lt{gap:2px}
+.lt b{font-size:16px;letter-spacing:-.005em}
+.lt small{font-size:13px;color:var(--muted)}
+.watch{gap:10px;margin-top:14px}
+.btn{min-height:44px;letter-spacing:.01em;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 20px -12px rgba(0,0,0,.85);
+ transition:filter .2s ease,transform .25s var(--ease),box-shadow .2s ease}
+@media(hover:hover){.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}}
+.more{margin-top:12px;text-decoration-color:var(--goldline)}
+
+/* WhatsApp card */
+.b-wa{background:#15803d}
+.wa{gap:12px;padding:12px 14px 12px 12px;transition:border-color .2s ease,background .2s ease,transform .25s var(--ease)}
+@media(hover:hover){a.wa:hover{background:var(--surface-hi);border-color:var(--goldline);transform:translateY(-2px)}}
+
+/* Mission card */
+.story{border-color:var(--goldline)}
+.mission{padding:18px 20px 16px;background:linear-gradient(180deg,rgba(14,22,52,.3),rgba(14,22,52,.6))}
+.mission::before{opacity:.035}
+.mission strong{font:600 20px/1.3 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.mission .heb{margin-top:8px;font:italic 400 15.5px/1.55 Fraunces,Georgia,serif;color:var(--ink)}
+.mission .ref{margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* Follow tiles: equal icon boxes, full handles (no more cut-off text), clean hover */
+.tiles{gap:10px}
+.tiles a{gap:12px;min-height:60px;padding:10px 12px 10px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--edge);box-shadow:var(--lift);
+ transition:border-color .2s ease,background .2s ease,transform .25s var(--ease),box-shadow .25s ease}
+.ic{width:38px;height:38px;border-radius:11px;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 0 0 1px rgba(255,255,255,.08) inset,0 6px 14px -8px rgba(0,0,0,.75)}
+.ic svg{width:19px;height:19px}
+.tx{gap:2px}
+.tx b{font-size:14.5px}
+.tx>span{font-size:12px;line-height:1.3;color:var(--muted);white-space:normal;overflow:visible;text-overflow:clip}
+/* when a tile is narrow (phones, smaller laptops) it tightens itself so handles stay on one line */
+.tiles li{container-type:inline-size}
+@container (max-width:205px){.tiles a{gap:9px;padding:9px 10px 9px 8px}.tiles .ic{width:32px;height:32px;border-radius:10px}.tiles .ic svg{width:17px;height:17px}.tx b{font-size:14px}.tx>span{font-size:11.5px}}
+@container (max-width:170px){.tiles a{gap:8px;padding-inline:7px 8px}.tiles .ic{width:30px;height:30px}.tx>span{font-size:10.5px}}
+@media(hover:hover){
+ .tiles a:hover{background:var(--surface-hi);border-color:var(--goldline);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 22px 40px -22px rgba(0,0,0,.9)}
+}
+
+/* Footer */
+.foot{margin-top:28px;padding-top:20px;border-top:1px solid var(--hair);color:#a3abcd;font-size:12.5px;letter-spacing:.02em}
+.foot p:last-child{margin-top:12px}
+.share{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 22px;border-color:var(--goldline);background:rgba(242,197,107,.06);font:600 14.5px Figtree,sans-serif;letter-spacing:.01em;
+ transition:background .2s ease,color .2s ease,border-color .2s ease}
+.share::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--shareic) center/contain no-repeat;mask:var(--shareic) center/contain no-repeat}
+@media(hover:hover){.share:hover{background:var(--gold);border-color:var(--gold);color:#131c3a}}
+
+/* Small phones with short screens: keep things compact */
+@media(max-width:899px) and (max-height:700px){
+ .welcome{padding:14px 16px;font-size:14.5px}
+ .welcome .hello{font-size:18px;margin-bottom:4px}
+ .welcome .verse{margin-top:10px!important;padding-top:8px}
+}
+
+/* Laptops and larger */
+@media(min-width:900px){
+ .head{gap:18px;margin:0 0 22px}
+ .avatar{width:72px;height:72px}
+ .head h1{font-size:clamp(28px,2.3vw,34px)}
+ .tabs{position:relative;margin-bottom:24px}
+ .panel{gap:20px 24px}
+ .welcome::before{left:22px;right:40%;background:linear-gradient(90deg,var(--gold),rgba(242,197,107,0))}
+ .tiles a{position:relative}
+ .tiles a::after{content:"";position:absolute;right:9px;top:9px;width:11px;height:11px;background:currentColor;opacity:.3;
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:opacity .2s ease,transform .25s var(--ease),background .2s ease}
+ .tiles a:hover::after{opacity:1;background:var(--gold);transform:translate(2px,-2px)}
+ .foot{justify-content:space-between;margin-top:30px}
+}
+@media(min-width:1200px){
+ #micheal{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ .foot p:last-child{margin-top:0}
+}
+/* Between tablet and laptop widths the content side is narrow, so its sections stack in one column */
+@media(min-width:900px) and (max-width:1199px){.panel{display:flex;flex-direction:column;align-items:stretch}}
+/* Laptops with short screens: tighten so the page still fits without scrolling */
+@media(min-width:900px) and (max-height:780px){
+ .head{margin-bottom:14px}
+ .avatar{width:58px;height:58px}
+ .head h1{font-size:27px}
+ .tabs{margin-bottom:16px}
+ .panel{gap:14px 22px}
+ .welcome{padding:16px 18px 14px;font-size:14.5px;line-height:1.5}
+ .welcome .hello{font-size:18px;margin-bottom:4px}
+ .welcome .verse{margin-top:8px!important;padding-top:8px}
+ .live{padding:12px 14px}
+ .watch{margin-top:10px}
+ .tiles a{min-height:50px;padding-block:6px}
+ .mission{padding:10px 16px 12px}
+ .kicker{margin-bottom:8px}
+ .panel{gap:12px 22px}
+ .foot{margin-top:14px;padding-top:10px}
+}
+</style>
 
 <script>
 {
@@ -324,7 +532,7 @@ a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     ['X','@mercyseatnet','https://x.com/mercyseatnet','X','#000'],
     ['Ministry website','mercyseatnetwork.com','https://www.mercyseatnetwork.com/',globe,'#b8873a']
   ];
-  const row=([n,s,u,i,c],k)=>`<li style="--i:${k}"><a href="${u}" target="_blank" rel="noopener"><span class="ic" style="background:${c}">${i}</span><span class="tx"><b>${n}</b><span>${s}</span></span></a></li>`;
+  const row=([n,s,u,i,c],k)=>`<li style="--i:${k}"><a href="${u}" target="_blank" rel="noopener"><span class="ic" style="background:${c}">${i}</span><span class="tx"><b>${n}</b><span>${s.replace(/(?=[._])/g,'<wbr>')}</span></span></a></li>`;
   document.getElementById('links-me').innerHTML=ME.map(row).join('');
   document.getElementById('links-msn').innerHTML=MSN.map(row).join('');
 
@@ -423,6 +631,35 @@ a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     try{if(navigator.share){await navigator.share({title:'Micheal Chibueze Achilihu',text:'Join me for prayer, the Word and live streams.',url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(u);msg.textContent='Link copied. Share it with a friend.'}catch(e){msg.textContent=u}
   });
+}
+</script>
+<script>
+/* Desktop photo panel: one slideshow per tab, every 5 seconds; pauses on hover, on keyboard focus,
+   when the tab is not shown, when the browser tab is hidden, or when the pause button is pressed */
+{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const side=document.querySelector('.side');let paused=still,hover=false;
+  const pauseIcon='<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>';
+  const playIcon='<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+  const shows=[...document.querySelectorAll('.slides')].map(box=>{
+    const strip=box.querySelector('.strip'),n=strip.children.length,dots=box.querySelector('.sdots');
+    const wrap=document.createElement('span');
+    wrap.innerHTML=[...strip.children].map((_,i)=>`<button type="button" aria-label="Show photo ${i+1} of ${n}"></button>`).join('');
+    const btn=document.createElement('button');btn.type='button';btn.className='spause';
+    dots.append(wrap,btn);
+    const s={box,i:0,n,go(k){this.i=(k+n)%n;strip.style.transform=`translateX(${-100*this.i}%)`;[...wrap.children].forEach((d,j)=>d.setAttribute('aria-current',j===this.i))}};
+    [...wrap.children].forEach((d,j)=>d.addEventListener('click',()=>s.go(j)));
+    btn.addEventListener('click',()=>{paused=!paused;sync()});
+    s.btn=btn;s.go(0);return s;
+  });
+  function sync(){shows.forEach(s=>{s.btn.innerHTML=paused?playIcon:pauseIcon;s.btn.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')})}
+  sync();
+  side.addEventListener('mouseenter',()=>hover=true);side.addEventListener('mouseleave',()=>hover=false);
+  side.addEventListener('focusin',()=>hover=true);side.addEventListener('focusout',()=>hover=false);
+  setInterval(()=>{
+    if(paused||hover||document.hidden||getComputedStyle(side).display==='none')return;
+    shows.forEach(s=>{if(s.box.dataset.for===document.body.dataset.tab)s.go(s.i+1)});
+  },5000);
 }
 </script>
 </body>
